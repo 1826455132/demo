@@ -22,4 +22,5 @@ jobs:
           config.model: "deepseek/deepseek-chat"
           config.fallback_models: '["deepseek/deepseek-chat"]'
           config.model_weak: "deepseek/deepseek-chat"
+          config.response_language: zh-CN
           github_action_config.pr_actions: '["opened", "reopened", "ready_for_review", "review_requested", "synchronize"]'
