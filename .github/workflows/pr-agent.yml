@@ -2,8 +2,9 @@ name: PR Agent
 
 on:
   pull_request:
-    types: [opened, synchronize]
-
+    types: [opened, reopened, ready_for_review, synchronize]
+  issue_comment:
+    types: [created]
 jobs:
   pr_agent_job:
     runs-on: ubuntu-latest
@@ -17,5 +18,10 @@ jobs:
       - name: PR Agent action step
         uses: the-pr-agent/pr-agent@main
         env:
-          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEEPSEEK_API_KEY: ${{ secrets.OPENAI_KEY }}
+          config.model: "deepseek/deepseek-chat"
+          config.fallback_models: '["deepseek/deepseek-chat"]'
+          config.model_weak: "deepseek/deepseek-chat"
+          config.response_language: zh-CN
+          github_action_config.pr_actions: '["opened", "reopened", "ready_for_review", "review_requested", "synchronize"]'
