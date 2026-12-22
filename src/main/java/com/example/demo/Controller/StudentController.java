@@ -30,6 +30,7 @@ public class StudentController {
 		// 调用业务模型
 		Page<Student> data = studentService.pageList();
 		// 相应结果
+		String a = data.size();
 		ResultVO resultVO = new ResultVO<>(data);
 		return resultVO;
 	}
